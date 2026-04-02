@@ -1,0 +1,21 @@
+version: '3'          # Compose file format version
+
+services:             # Define all containers here
+
+  web:                # Service name (you choose this)
+    image: nginx      # Which image to use
+    ports:
+      - "8080:80"     # host_port:container_port
+    depends_on:
+      - db            # Start db BEFORE web
+
+  db:                 # Second service
+    image: mysql:5.7  # Specific version of MySQL
+    environment:      # Environment variables inside container
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_DATABASE: myapp
+    volumes:
+      - db_data:/var/lib/mysql  # Persist data even if container restarts
+
+volumes:
+  db_data:            # Named volume declaration
